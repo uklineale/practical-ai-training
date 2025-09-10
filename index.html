@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical AI Training - Transform Your Business Operations</title>
+    <meta name="description" content="Expert AI training workshops for small and medium businesses. Learn to streamline workflows, analyze data, and boost productivity while keeping humans in control.">
+    
+    <!-- Preload critical fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Professional color tokens */
+            --primary-blue: #1e40af;
+            --primary-blue-dark: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-green: #059669;
+            --surface-white: #ffffff;
+            --surface-gray-50: #f9fafb;
+            --surface-gray-100: #f3f4f6;
+            --text-gray-900: #111827;
+            --text-gray-700: #374151;
+            --text-gray-600: #4b5563;
+            --text-gray-500: #6b7280;
+            --border-gray-200: #e5e7eb;
+            --border-gray-300: #d1d5db;
+            
+            /* Spacing system */
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            
+            /* Typography scale */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            
+            /* Borders */
+            --border-radius-sm: 0.375rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 0.75rem;
+        }
+        
+        /* Reset and base styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            font-size: var(--text-base);
+            line-height: 1.6;
+            color: var(--text-gray-700);
+            background-color: var(--surface-white);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Skip to main content link for accessibility */
+        .skip-to-main {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: var(--border-radius-sm);
+            z-index: 1000;
+        }
+        
+        .skip-to-main:focus {
+            top: 6px;
+        }
+        
+        /* Layout utilities */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        .section {
+            padding: var(--space-3xl) 0;
+        }
+        
+        .section-alt {
+            background-color: var(--surface-gray-50);
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-gray-900);
+            margin-bottom: var(--space-md);
+        }
+        
+        h1 { font-size: var(--text-4xl); }
+        h2 { font-size: var(--text-3xl); }
+        h3 { font-size: var(--text-2xl); }
+        h4 { font-size: var(--text-xl); }
+        
+        p {
+            margin-bottom: var(--space-md);
+        }
+        
+        .text-large {
+            font-size: var(--text-lg);
+            color: var(--text-gray-600);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Button styles */
+        .btn {
+            display: inline-block;
+            padding: var(--space-sm) var(--space-xl);
+            font-size: var(--text-base);
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 44px; /* WCAG touch target */
+            min-width: 44px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: var(--primary-blue-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Header and Navigation */
+        .header {
+            background-color: var(--surface-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+        }
+        
+        .logo {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--space-xl);
+        }
+        
+        .nav-link {
+            color: var(--text-gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--border-radius-sm);
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--primary-blue);
+            background-color: var(--surface-gray-50);
+        }
+        
+        /* Mobile menu toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-xs);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: var(--space-3xl) 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            color: white;
+            margin-bottom: var(--space-lg);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero .text-large {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            gap: var(--space-xl);
+        }
+        
+        .grid-3 {
+            display: grid;
+            gap: var(--space-xl);
+        }
+        
+        /* About section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Services/Course outline */
+        .course-card {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-gray-200);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .course-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: var(--space-md);
+        }
+        
+        .course-card ul {
+            list-style: none;
+            margin-bottom: var(--space-md);
+        }
+        
+        .course-card li {
+            padding: var(--space-xs) 0;
+            position: relative;
+            padding-left: var(--space-lg);
+        }
+        
+        .course-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            text-align: center;
+        }
+        
+        .testimonial-placeholder {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-gray-200);
+            font-style: italic;
+            color: var(--text-gray-600);
+        }
+        
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            gap: var(--space-xl);
+            align-items: start;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-gray-200);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+            color: var(--text-gray-900);
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 2px solid var(--border-gray-300);
+            border-radius: var(--border-radius-md);
+            font-size: var(--text-base);
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            min-height: 44px; /* WCAG touch target */
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-help {
+            font-size: var(--text-sm);
+            color: var(--text-gray-500);
+            margin-top: var(--space-xs);
+        }
+        
+        .form-error {
+            color: #dc2626;
+            font-size: var(--text-sm);
+            margin-top: var(--space-xs);
+            display: none;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .contact-item {
+            margin-bottom: var(--space-md);
+        }
+        
+        .contact-item strong {
+            display: block;
+            color: var(--text-gray-900);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--text-gray-900);
+            color: white;
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 var(--space-xl);
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .contact-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+            
+            h1 { font-size: 3.5rem; }
+        }
+        
+        @media (max-width: 767px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .section {
+                padding: var(--space-2xl) 0;
+            }
+        }
+        
+        /* Loading and interaction states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .success-message {
+            background-color: #dcfce7;
+            border: 1px solid #16a34a;
+            color: #166534;
+            padding: var(--space-md);
+            border-radius: var(--border-radius-md);
+            margin-bottom: var(--space-md);
+            display: none;
+        }
+        
+        /* Focus styles for accessibility */
+        *:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+        
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link -->
+    <a href="#main" class="skip-to-main">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="#home" class="logo">AI Workflow Solutions</a>
+                
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#courses" class="nav-link">Training</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Transform Your Business Operations with Smart AI Integration</h1>
+                <p class="text-large">
+                    Learn practical AI tools that streamline workflows, analyze data, and boost productivity—while keeping you in control of every decision.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Schedule Free Consultation</a>
+                    <a href="#courses" class="btn btn-secondary">View Training Programs</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="about-content text-center">
+                    <h2>Why AI Training for Traditional Businesses?</h2>
+                    <p class="text-large">
+                        Small and medium businesses in construction, real estate, law, healthcare, and retail are missing huge efficiency gains because they think AI is too complex or risky.
+                    </p>
+                    <div class="grid-2" style="margin-top: 3rem; text-align: left;">
+                        <div>
+                            <h3>The Reality</h3>
+                            <p>AI tools can analyze your spreadsheets in seconds, draft professional emails, format documents perfectly, and provide market insights—but only if you know which tools to use and how to use them safely.</p>
+                        </div>
+                        <div>
+                            <h3>Our Approach</h3>
+                            <p>We focus on practical, human-supervised AI applications. You'll learn to leverage AI for repetitive tasks while maintaining control over important decisions and protecting sensitive information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Course Outline Section -->
+        <section id="courses" class="section section-alt">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2>Virtual Workshop Training Program</h2>
+                    <p class="text-large">Practical AI skills your team can implement immediately</p>
+                </div>
+                
+                <div class="grid-3">
+                    <div class="course-card">
+                        <h3>Foundation Workshop</h3>
+                        <p><strong>Duration:</strong> 2 hours</p>
+                        <ul>
+                            <li>AI mindset shift for business efficiency</li>
+                            <li>Identifying automation opportunities</li>
+                            <li>Privacy and security best practices</li>
+                            <li>Tool selection framework</li>
+                            <li>Quick wins you can implement today</li>
+                        </ul>
+                        <p><strong>Perfect for:</strong> Business owners and managers who want to understand AI potential without the technical complexity.</p>
+                    </div>
+                    
+                    <div class="course-card">
+                        <h3>Data & Analysis Workshop</h3>
+                        <p><strong>Duration:</strong> 3 hours</p>
+                        <ul>
+                            <li>Spreadsheet analysis automation</li>
+                            <li>Market research and competitive analysis</li>
+                            <li>Report generation and visualization</li>
+                            <li>Trend identification and forecasting</li>
+                            <li>Quality control and error detection</li>
+                        </ul>
+                        <p><strong>Perfect for:</strong> Teams who work with data, reports, or need regular market insights.</p>
+                    </div>
+                    
+                    <div class="course-card">
+                        <h3>Communication Workshop</h3>
+                        <p><strong>Duration:</strong> 2.5 hours</p>
+                        <ul>
+                            <li>Professional email drafting</li>
+                            <li>Document formatting and templates</li>
+                            <li>Client communication optimization</li>
+                            <li>Presentation creation and design</li>
+                            <li>Multilingual communication tools</li>
+                        </ul>
+                        <p><strong>Perfect for:</strong> Customer-facing teams and anyone who creates documents or presentations regularly.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <p class="text-large">All workshops include hands-on practice, industry-specific examples, and 30-day email support.</p>
+                    <a href="#contact" class="btn btn-primary">Get Custom Training Quote</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2>What Our Clients Say</h2>
+                    <p class="text-large">Real results from businesses like yours</p>
+                </div>
+                
+                <div class="testimonials">
+                    <div class="testimonial-placeholder">
+                        <p><em>Client testimonials will be added here as we complete training programs. Our first workshops launch next month with local construction and real estate companies.</em></p>
+                        <p><strong>Future testimonials will highlight:</strong></p>
+                        <ul style="list-style: none; margin-top: 1rem;">
+                            <li>• Time savings achieved</li>
+                            <li>• Process improvements implemented</li>
+                            <li>• Specific productivity gains</li>
+                            <li>• ROI from training investment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h2>Ready to Transform Your Workflows?</h2>
+                    <p class="text-large">Let's discuss how AI can streamline your specific business operations</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-form">
+                        <h3>Schedule Your Free Consultation</h3>
+                        <div class="success-message" id="success-message">
+                            Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.
+                        </div>
+                        
+                        <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+                            <!-- Replace with your actual Web3Forms access key -->
+                            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                            <input type="hidden" name="subject" value="New AI Training Inquiry">
+                            
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-input" required aria-describedby="name-help">
+                                <div id="name-help" class="form-help">We'll use this to personalize our conversation</div>
+                                <div class="form-error" id="name-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-input" required aria-describedby="email-help">
+                                <div id="email-help" class="form-help">Your primary business email address</div>
+                                <div class="form-error" id="email-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="company" class="form-label">Company Name</label>
+                                <input type="text" id="company" name="company" class="form-input" aria-describedby="company-help">
+                                <div id="company-help" class="form-help">Optional - helps us prepare relevant examples</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="industry" class="form-label">Industry *</label>
+                                <select id="industry" name="industry" class="form-select" required aria-describedby="industry-help">
+                                    <option value="">Please select your industry</option>
+                                    <option value="construction">Construction</option>
+                                    <option value="real-estate">Real Estate</option>
+                                    <option value="legal">Legal Services</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="professional-services">Professional Services</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div id="industry-help" class="form-help">Helps us customize training to your specific needs</div>
+                                <div class="form-error" id="industry-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="team-size" class="form-label">Team Size</label>
+                                <select id="team-size" name="team_size" class="form-select" aria-describedby="team-help">
+                                    <option value="">Select team size</option>
+                                    <option value="1-5">1-5 people</option>
+                                    <option value="6-15">6-15 people</option>
+                                    <option value="16-50">16-50 people</option>
+                                    <option value="50+">50+ people</option>
+                                </select>
+                                <div id="team-help" class="form-help">Approximate number of people who would attend training</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">What challenges are you hoping to solve? *</label>
+                                <textarea id="message" name="message" class="form-textarea" required aria-describedby="message-help" placeholder="Tell us about your current workflow challenges, repetitive tasks, or specific areas where you think AI could help..."></textarea>
+                                <div id="message-help" class="form-help">The more specific you are, the better we can help</div>
+                                <div class="form-error" id="message-error"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        
+                        <div class="contact-item">
+                            <strong>Response Time</strong>
+                            We respond to all inquiries within 24 hours, usually much faster.
+                        </div>
+                        
+                        <div class="contact-item">
+                            <strong>Free Consultation</strong>
+                            Your first consultation is always free. We'll assess your needs and recommend the best training approach.
+                        </div>
+                        
+                        <div class="contact-item">
+                            <strong>Custom Training</strong>
+                            All our workshops are customized to your industry and specific use cases. No generic presentations.
+                        </div>
+                        
+                        <div class="contact-item">
+                            <strong>Ongoing Support</strong>
+                            Every training includes 30 days of email support to help you implement what you've learned.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Practical AI Training. Helping businesses work smarter, not harder.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Modern JavaScript for form handling and interactions
+        (function() {
+            'use strict';
+            
+            // Form validation and submission
+            const contactForm = document.getElementById('contact-form');
+            const successMessage = document.getElementById('success-message');
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Form validation
+            function validateField(field) {
+                const value = field.value.trim();
+                const fieldName = field.name;
+                let isValid = true;
+                let errorMessage = '';
+                
+                // Reset previous error state
+                field.classList.remove('error');
+                const errorElement = document.getElementById(field.id + '-error');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                    errorElement.textContent = '';
+                }
+                
+                // Validation rules
+                switch (fieldName) {
+                    case 'name':
+                        if (value.length < 2) {
+                            isValid = false;
+                            errorMessage = 'Name must be at least 2 characters long'
+                        }
+                    }
+            }
+        })
+    </script>
+</body>
+</html>
